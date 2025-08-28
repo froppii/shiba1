@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3 uid="uid://dv41vj77hxmnk"]
+
+[ext_resource type="PackedScene" uid="uid://dsmwartosv01h" path="res://scenes/minitruck.tscn" id="1_o5qli"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_o5qli"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_0wfyh"]
+sky_material = SubResource("ProceduralSkyMaterial_o5qli")
+
+[sub_resource type="Environment" id="Environment_sugp2"]
+background_mode = 2
+sky = SubResource("Sky_0wfyh")
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0wfyh"]
+albedo_color = Color(0.263809, 0.275578, 0.600288, 1)
+
+[node name="Node3D" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_sugp2")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.56878, 6.27823, 23.1783)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(55.1477, 0, 0, 0, 0.732046, 0, 0, 0, 47.8062, -0.915884, -0.187729, 0)
+use_collision = true
+size = Vector3(1.0647, 0.001, 1)
+material = SubResource("StandardMaterial3D_0wfyh")
+
+[node name="VehicleBody3D" parent="." instance=ExtResource("1_o5qli")]
+transform = Transform3D(0.663194, 0, 0, 0, 0.663194, 0, 0, 0, 0.663194, 0.0545976, 0.784989, -0.300447)
